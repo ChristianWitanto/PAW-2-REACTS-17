@@ -1,16 +1,15 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import React, { useState } from "react";
 import { useForm } from "react-hook-form";
-import registerSchema from "../../register/schemas/register-schema";
-import Register from "../../register/Register";
+import loginSchema from "../../register/schemas/login-schema";
 
 const Login = () => {
   const [isSumbit,setIsSumbit] = useState(false);
-  const {register,
+  const {register : login,
         handleSubmit,
         formState:{errors}
       } = useForm({
-        resolver : zodResolver(registerSchema)
+        resolver : zodResolver(loginSchema)
       })
 
       const onSubmit = async(data)=>{
@@ -37,7 +36,7 @@ const Login = () => {
                 type="text"
                 placeholder="Masukan Nama"
                 className="input input-md"
-                {...register('name')}
+                {...login('name')}
               />
               {
                 errors.name && (<p className="text-rose-500">{
@@ -50,7 +49,7 @@ const Login = () => {
                 type="password"
                 placeholder="Masukan Password"
                 className="input input-md"
-                {...register('password')}
+                {...login('password')}
               />
               {
                 errors.password && (<p className="text-rose-500">{
